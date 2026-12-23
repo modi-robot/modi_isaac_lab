@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modi-coarm7-isaac-lab"
+version = "0.2.0"
+description = "CoArm7 dual-arm USD, Isaac Sim examples and Isaac Lab training scripts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = []
+
+[project.optional-dependencies]
+gym = ["gymnasium>=1.0,<2"]
+
+[project.scripts]
+coarm7-isaac = "coarm7_isaac_lab.cli:main"
+
+# Keep paths stable for both ament_cmake and direct Kit execution.
+[tool.setuptools]
+include-package-data = false
+package-dir = {coarm7_isaac_lab = "."}
+packages = [
+  "coarm7_isaac_lab",
+  "coarm7_isaac_lab.agents",
+  "coarm7_isaac_lab.examples",
+  "coarm7_isaac_lab.robots",
+  "coarm7_isaac_lab.ros2",
+  "coarm7_isaac_lab.scripts",
+  "coarm7_isaac_lab.tasks",
+  "coarm7_isaac_lab.tasks.ball",
+  "coarm7_isaac_lab.tasks.bimanual",
+  "coarm7_isaac_lab.tasks.dimm",
+  "coarm7_isaac_lab.tasks.free_pass",
+  "coarm7_isaac_lab.tasks.line",
+]
+
+[tool.setuptools.package-data]
+coarm7_isaac_lab = ["assets/manifest.json", "assets/usd/*.usd", "tasks/*/*.json", "scripts/*.sh",
+    "README.md", "CONTRIBUTING.md", "docs/*.md", "docs/*.json", "requirements-*.txt",
+    "tools/*.py", "tools/*.json"]

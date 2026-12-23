@@ -1,0 +1,51 @@
+name: Package and USD
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.11']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Editable installation
+        run: |
+          python -m pip install -e ".[gym]"
+          python -m unittest discover -s tests -p test_package.py -v
+          python -m compileall -q robots ros2 agents scripts tasks examples tools
+          bash -n scripts/ball_gpu.sh
+          bash -n scripts/check_bimanual.sh
+      - name: Build wheel and install in a clean environment
+        run: |
+          python -m pip wheel --no-deps . -w "$RUNNER_TEMP/dist"
+          python -m venv "$RUNNER_TEMP/venv"
+          . "$RUNNER_TEMP/venv/bin/activate"
+          python -m pip install "$RUNNER_TEMP"/dist/*.whl -r requirements-usd.txt "gymnasium>=1.0,<2"
+          cd "$RUNNER_TEMP"
+          python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p test_package.py -v
+          python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p test_registration.py -v
+          coarm7-isaac check --usd --gym
+          coarm7-isaac list
+          coarm7-isaac --dry-run train line --headless --out runs/test
+          coarm7-isaac --dry-run train --task Isaac-Reach-CoArm7-Bi-v0 --headless
+          python -m pip check
+      - name: CPU task and PPO tests
+        if: matrix.python-version == '3.11'
+        run: |
+          . "$RUNNER_TEMP/venv/bin/activate"
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.0
+          cd "$RUNNER_TEMP"
+          python "$GITHUB_WORKSPACE/tests/test_bimanual.py" -v
+          python "$GITHUB_WORKSPACE/tests/test_ppo.py" -v
