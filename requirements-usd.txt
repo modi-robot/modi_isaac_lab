@@ -1,4 +1,0 @@
-# 仅在独立的 USD 转换环境安装。Isaac Sim 使用它随附的 pxr。
-usd-core==25.5.1
-numpy==1.26.4
-PyYAML==6.0.3

@@ -1,7 +1,0 @@
-# 仅限 Ubuntu 22.04 的独立 CPU 测试进程，不能装入 Isaac Sim Kit 的 Python。
-numpy==1.26.4
-packaging==23.2
-warp-lang==1.19.0
-ovstage==0.4.0.1794520352
-ovphysx==0.8.1.45833638316
-physx-usd-schemas==25.11.3.46979832480

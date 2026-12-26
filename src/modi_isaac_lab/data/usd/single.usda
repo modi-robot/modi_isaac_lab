@@ -1,0 +1,410 @@
+#usda 1.0
+(
+    defaultPrim = "CoArm7"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "CoArm7" (
+    prepend references = @./coarm7.usd@
+)
+{
+    custom rel coarm7:cameras:wrist_right = None
+
+    over "joints"
+    {
+        over "R_mount_joint" (
+            active = false
+        )
+        {
+        }
+
+        over "R_joint1" (
+            active = false
+        )
+        {
+        }
+
+        over "R_joint2" (
+            active = false
+        )
+        {
+        }
+
+        over "R_joint3" (
+            active = false
+        )
+        {
+        }
+
+        over "R_joint4" (
+            active = false
+        )
+        {
+        }
+
+        over "R_joint5" (
+            active = false
+        )
+        {
+        }
+
+        over "R_joint6" (
+            active = false
+        )
+        {
+        }
+
+        over "R_joint7" (
+            active = false
+        )
+        {
+        }
+
+        over "R_joint8" (
+            active = false
+        )
+        {
+        }
+
+        over "R_4C2_mount_joint" (
+            active = false
+        )
+        {
+        }
+
+        over "R_4C2_l_1_joint" (
+            active = false
+        )
+        {
+        }
+
+        over "R_4C2_l_3_joint" (
+            active = false
+        )
+        {
+        }
+
+        over "R_4C2_l_4_joint" (
+            active = false
+        )
+        {
+        }
+
+        over "R_4C2_r_1_joint" (
+            active = false
+        )
+        {
+        }
+
+        over "R_4C2_r_3_joint" (
+            active = false
+        )
+        {
+        }
+
+        over "R_4C2_r_4_joint" (
+            active = false
+        )
+        {
+        }
+
+        over "R_4C2_l_2_base_joint" (
+            active = false
+        )
+        {
+        }
+
+        over "R_4C2_l_2_joint" (
+            active = false
+        )
+        {
+        }
+
+        over "R_4C2_l_22_joint" (
+            active = false
+        )
+        {
+        }
+
+        over "R_4C2_r_2_base_joint" (
+            active = false
+        )
+        {
+        }
+
+        over "R_4C2_r_2_joint" (
+            active = false
+        )
+        {
+        }
+
+        over "R_4C2_r_22_joint" (
+            active = false
+        )
+        {
+        }
+    }
+
+    over "L_base_link"
+    {
+        rel physics:filteredPairs = </CoArm7/base_link>
+    }
+
+    over "L_Link1"
+    {
+        rel physics:filteredPairs = [
+            </CoArm7/L_Link2>,
+            </CoArm7/L_base_link>,
+        ]
+    }
+
+    over "L_Link2"
+    {
+        rel physics:filteredPairs = </CoArm7/L_Link3>
+    }
+
+    over "L_Link3"
+    {
+        rel physics:filteredPairs = </CoArm7/L_Link4>
+    }
+
+    over "L_Link4"
+    {
+        rel physics:filteredPairs = </CoArm7/L_Link5>
+    }
+
+    over "L_Link5"
+    {
+        rel physics:filteredPairs = </CoArm7/L_Link6>
+    }
+
+    over "L_Link6"
+    {
+        rel physics:filteredPairs = </CoArm7/L_Link7>
+    }
+
+    over "L_Link7"
+    {
+        rel physics:filteredPairs = </CoArm7/L_Link8>
+    }
+
+    over "L_4C2_base_link"
+    {
+        rel physics:filteredPairs = [
+            </CoArm7/L_4C2_l_1>,
+            </CoArm7/L_4C2_l_2>,
+            </CoArm7/L_4C2_l_2_base>,
+            </CoArm7/L_4C2_r_1>,
+            </CoArm7/L_4C2_r_2>,
+            </CoArm7/L_4C2_r_2_base>,
+            </CoArm7/L_Link8>,
+        ]
+    }
+
+    over "L_4C2_l_1"
+    {
+        rel physics:filteredPairs = </CoArm7/L_4C2_l_3>
+    }
+
+    over "L_4C2_l_3"
+    {
+        rel physics:filteredPairs = </CoArm7/L_4C2_l_4>
+    }
+
+    over "L_4C2_r_1"
+    {
+        rel physics:filteredPairs = </CoArm7/L_4C2_r_3>
+    }
+
+    over "L_4C2_r_3"
+    {
+        rel physics:filteredPairs = </CoArm7/L_4C2_r_4>
+    }
+
+    over "L_4C2_l_2"
+    {
+        rel physics:filteredPairs = [
+            </CoArm7/L_4C2_l_22>,
+            </CoArm7/L_4C2_l_2_base>,
+            </CoArm7/L_4C2_l_3>,
+            </CoArm7/L_4C2_l_4>,
+        ]
+    }
+
+    over "L_4C2_l_22"
+    {
+        rel physics:filteredPairs = [
+            </CoArm7/L_4C2_l_3>,
+            </CoArm7/L_4C2_l_4>,
+        ]
+    }
+
+    over "L_4C2_r_2"
+    {
+        rel physics:filteredPairs = [
+            </CoArm7/L_4C2_r_22>,
+            </CoArm7/L_4C2_r_2_base>,
+            </CoArm7/L_4C2_r_3>,
+            </CoArm7/L_4C2_r_4>,
+        ]
+    }
+
+    over "L_4C2_r_22"
+    {
+        rel physics:filteredPairs = [
+            </CoArm7/L_4C2_r_3>,
+            </CoArm7/L_4C2_r_4>,
+        ]
+    }
+
+    over "R_base_link" (
+        active = false
+    )
+    {
+        rel physics:filteredPairs = </CoArm7/base_link>
+    }
+
+    over "R_Link1" (
+        active = false
+    )
+    {
+        rel physics:filteredPairs = None
+    }
+
+    over "R_Link2" (
+        active = false
+    )
+    {
+        rel physics:filteredPairs = None
+    }
+
+    over "R_Link3" (
+        active = false
+    )
+    {
+        rel physics:filteredPairs = None
+    }
+
+    over "R_Link4" (
+        active = false
+    )
+    {
+        rel physics:filteredPairs = None
+    }
+
+    over "R_Link5" (
+        active = false
+    )
+    {
+        rel physics:filteredPairs = None
+    }
+
+    over "R_Link6" (
+        active = false
+    )
+    {
+        rel physics:filteredPairs = None
+    }
+
+    over "R_Link7" (
+        active = false
+    )
+    {
+        rel physics:filteredPairs = None
+    }
+
+    over "R_4C2_base_link" (
+        active = false
+    )
+    {
+        rel physics:filteredPairs = None
+    }
+
+    over "R_4C2_l_1" (
+        active = false
+    )
+    {
+        rel physics:filteredPairs = None
+    }
+
+    over "R_4C2_l_3" (
+        active = false
+    )
+    {
+        rel physics:filteredPairs = None
+    }
+
+    over "R_4C2_r_1" (
+        active = false
+    )
+    {
+        rel physics:filteredPairs = None
+    }
+
+    over "R_4C2_r_3" (
+        active = false
+    )
+    {
+        rel physics:filteredPairs = None
+    }
+
+    over "R_4C2_l_2" (
+        active = false
+    )
+    {
+        rel physics:filteredPairs = None
+    }
+
+    over "R_4C2_l_22" (
+        active = false
+    )
+    {
+        rel physics:filteredPairs = None
+    }
+
+    over "R_4C2_r_2" (
+        active = false
+    )
+    {
+        rel physics:filteredPairs = None
+    }
+
+    over "R_4C2_r_22" (
+        active = false
+    )
+    {
+        rel physics:filteredPairs = None
+    }
+
+    over "R_Link8" (
+        active = false
+    )
+    {
+    }
+
+    over "R_4C2_l_4" (
+        active = false
+    )
+    {
+    }
+
+    over "R_4C2_r_4" (
+        active = false
+    )
+    {
+    }
+
+    over "R_4C2_l_2_base" (
+        active = false
+    )
+    {
+    }
+
+    over "R_4C2_r_2_base" (
+        active = false
+    )
+    {
+    }
+}
+

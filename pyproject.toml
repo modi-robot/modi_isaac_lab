@@ -1,43 +1,56 @@
+# Modified by MODI for CoArm7. See NOTICE.
+# Copyright 2025 Enactic, Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 [build-system]
-requires = ["setuptools>=77.0.3"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "modi-coarm7-isaac-lab"
+name = "modi_isaac_lab"
 version = "0.2.0"
-description = "CoArm7 dual-arm USD, Isaac Sim examples and Isaac Lab training scripts"
-readme = "README.md"
-requires-python = ">=3.10"
+description = "CoArm7 Isaac Lab integration"
+authors = [{ name = "MODI Robot" }]
+maintainers = [{ name = "MODI Robot" }]
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-dependencies = []
-
-[project.optional-dependencies]
-gym = ["gymnasium>=1.0,<2"]
-
-[project.scripts]
-coarm7-isaac = "coarm7_isaac_lab.cli:main"
-
-# Keep paths stable for both ament_cmake and direct Kit execution.
-[tool.setuptools]
-include-package-data = false
-package-dir = {coarm7_isaac_lab = "."}
-packages = [
-  "coarm7_isaac_lab",
-  "coarm7_isaac_lab.agents",
-  "coarm7_isaac_lab.examples",
-  "coarm7_isaac_lab.robots",
-  "coarm7_isaac_lab.ros2",
-  "coarm7_isaac_lab.scripts",
-  "coarm7_isaac_lab.tasks",
-  "coarm7_isaac_lab.tasks.ball",
-  "coarm7_isaac_lab.tasks.bimanual",
-  "coarm7_isaac_lab.tasks.dimm",
-  "coarm7_isaac_lab.tasks.free_pass",
-  "coarm7_isaac_lab.tasks.line",
+readme = "README.md"
+keywords = ["isaaclab"]
+classifiers = [
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3.12",
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "isaaclab>=3.0.0,<3.1",
 ]
 
+[project.optional-dependencies]
+sim = ["isaaclab[isaacsim]>=3.0.0,<3.1"]
+
+[project.urls]
+Changelog = "https://github.com/modi-robot/modi_isaac_lab/releases"
+Issues = "https://github.com/modi-robot/modi_isaac_lab/issues"
+Repository = "https://github.com/modi-robot/modi_isaac_lab"
+
+[project.entry-points."isaaclab.tasks"]
+modi_isaac_lab = "modi_isaac_lab.tasks"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
 [tool.setuptools.package-data]
-coarm7_isaac_lab = ["assets/manifest.json", "assets/usd/*.usd", "tasks/*/*.json", "scripts/*.sh",
-    "README.md", "CONTRIBUTING.md", "docs/*.md", "docs/*.json", "requirements-*.txt",
-    "tools/*.py", "tools/*.json"]
+"*" = ["*.yaml"]
+
+"modi_isaac_lab" = ["data/*.json", "data/usd/*"]

@@ -2,14 +2,19 @@ CoArm7 Isaac Lab
 This distribution includes a simulation model derived from the CoArm7
 URDF, SRDF, initial joint configuration and meshes in modi-robot/modi_coarm7_ros2
 (coarm7_description and coarm7_moveit_config), Apache License 2.0.
-Source revision: fba297b1a6c93d362c15b6e9178fb7c95c50c48a
-https://github.com/modi-robot/modi_coarm7_ros2/tree/fba297b1a6c93d362c15b6e9178fb7c95c50c48a
+Source revision: 817562a552e71a4c697eacb890ab088484d3415d
+https://github.com/modi-robot/modi_coarm7_ros2/tree/817562a552e71a4c697eacb890ab088484d3415d
 
 The converted USD adds simulation-specific drives, collision filtering,
 materials, motor cap appearance and fixed-base articulation setup.
-See assets/manifest.json for source and asset checksums and tools/build_usd.py
+See src/modi_isaac_lab/data/manifest.json for source and asset checksums and tools/build_usd.py
 in the source tree for the conversion logic.
 
 NVIDIA Isaac Sim, Isaac Lab, PhysX, OpenUSD, PyTorch, MuJoCo and ROS 2
 are external dependencies with their own terms. No NVIDIA runtime,
 trained checkpoints or original CAD project files are included.
+
+Based on OpenArm Isaac Lab v0.2.0, revision cec6b0e
+https://github.com/enactic/openarm_isaac_lab
+Copyright 2025 Enactic, Inc. Licensed under the Apache License 2.0.
+MODI adapted the assets, registrations, controls, tasks and examples for CoArm7.

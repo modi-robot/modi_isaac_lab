@@ -1,4 +1,0 @@
-include package.xml CMakeLists.txt CONTRIBUTING.md requirements-*.txt
-recursive-include docs *.md *.json
-recursive-include tests *.py
-recursive-include tools *.py *.json

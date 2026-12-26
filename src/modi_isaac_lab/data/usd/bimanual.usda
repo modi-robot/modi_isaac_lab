@@ -1,0 +1,21 @@
+#usda 1.0
+(
+    defaultPrim = "CoArm7"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "CoArm7" (
+    prepend references = @./coarm7.usd@
+)
+{
+    over "base_link"
+    {
+        over "Mesh" (
+            active = false
+        )
+        {
+        }
+    }
+}
+
